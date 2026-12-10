@@ -1,0 +1,93 @@
+/* VOICE  occasion : site d'un petit logiciel fait en public, chaleureux et précis
+   IDEA   le bureau Windows XP du logiciel « Luna 2027 » : ciel, colline, fenêtres, bulle de notification
+   PICTURE la vraie fenêtre du logiciel posée sur la colline, sous le titre
+   COLOUR ciel bleu Luna, colline verte, corps de fenêtre #ece9d8, bouton vert « Go », bulle jaune ; la nuit : XP de nuit
+   TYPE   Trebuchet MS pour les titres, Tahoma / Verdana pour le texte (ceux du logiciel)
+   LAYOUT barre de titre + onglets en haut ; titre en travers, capture dessous ; téléphone : titre, capture, boutons */
+:root{color-scheme:light dark;
+--sky1:light-dark(#1f5fd6,#0b1d4a);--sky2:light-dark(#8db9f2,#1d3c7a);
+--hill:light-dark(#3f9b2c,#1f4d1a);--hill2:light-dark(#6cc24a,#2e6a25);
+--bg:light-dark(#ece9d8,#16191f);--card:light-dark(#fff,#20242c);--ink:light-dark(#111,#eceff4);--ink2:light-dark(#4b4b4b,#aab1bd);
+--sep:light-dark(#cdc8b4,#343a45);--bar1:light-dark(#2b62d1,#1d3f8f);--bar2:light-dark(#0b3fb5,#0f2a66);
+--link:light-dark(#0b4fc4,#8fb8ff);--go:#2f8f22;--ok:light-dark(#2f7d25,#6fd463);--new:light-dark(#b35c00,#ffb347);--tip:light-dark(#ffffe1,#2b2a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tahoma,Verdana,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link)}
+h1,h2,h3{font-family:"Trebuchet MS",Tahoma,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);color:#fff;text-shadow:1px 2px 0 rgba(0,0,0,.35);text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);color:var(--link);margin-bottom:14px}
+h3{font-size:19px}
+p{margin:0 0 12px;max-width:68ch}
+.maq{background:var(--tip);border-bottom:1px solid var(--sep);font-size:13px;padding:6px max(5vw,16px);color:var(--ink2)}
+/* barre de titre + onglets */
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--bar1),var(--bar2));color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px max(5vw,16px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.brand{display:flex;align-items:center;gap:10px;font:bold 17px "Trebuchet MS",sans-serif;color:#fff;text-decoration:none;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
+.brand img{width:32px;height:32px;border-radius:7px;border:1px solid rgba(255,255,255,.6)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+nav a{color:#fff;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:4px 4px 0 0;min-height:40px;display:flex;align-items:center}
+nav a:hover{background:rgba(255,255,255,.15)}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:bold}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* ciel et colline */
+.sky{position:relative;background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%);overflow:hidden;padding-bottom:0}
+.sky .hillsvg{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%}
+.sky .lead{color:#eef4ff;font-size:clamp(17px,2vw,20px);max-width:44ch;margin-top:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:4px;font:15px Tahoma,sans-serif;text-decoration:none;cursor:pointer;border:1px solid #003c74;color:#000;background:linear-gradient(180deg,#fff,#e3e0d3)}
+.btn.go{color:#fff;font:bold italic 16px "Trebuchet MS",sans-serif;border-color:#1d6b14;border-radius:4px 18px 18px 4px;background:linear-gradient(180deg,#5ec44a,var(--go));text-shadow:1px 1px 1px rgba(0,0,0,.45)}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffb23f;outline-offset:2px}
+.shot{position:relative;z-index:1;margin:0 auto;max-width:1040px}
+.shot img{display:block;width:100%;height:auto;border-radius:8px 8px 0 0;box-shadow:0 -4px 30px rgba(0,0,0,.35)}
+.shot small{position:absolute;right:10px;top:-24px;color:#eef4ff;font-size:13px}
+/* bulle de notification */
+.balloon{position:relative;background:var(--tip);border:1px solid #000;border-radius:10px;padding:14px 18px 14px 58px;max-width:720px;box-shadow:3px 3px 0 rgba(0,0,0,.12)}
+.balloon::before{content:"";position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fd0ff,#0b62c4);box-shadow:inset 0 0 0 2px #fff}
+.balloon b{display:block;font-size:16px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pane{background:var(--card);border:1px solid var(--sep);border-radius:6px;overflow:hidden}
+.pane h3{background:linear-gradient(90deg,var(--bar1),color-mix(in srgb,var(--bar1) 55%,var(--sky2)));color:#fff;padding:9px 14px;font-size:16px}
+.pane .in{padding:14px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--go);color:#fff;font-weight:bold;margin-right:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--sep)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--sep);text-align:left;vertical-align:top}
+th{background:color-mix(in srgb,var(--bg) 70%,var(--card));font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:bold;padding:2px 8px;border-radius:10px;white-space:nowrap;border:1px solid currentColor}
+.tag.ok{color:var(--ok)}.tag.new{color:var(--new)}.tag.wait{color:var(--ink2)}
+.en{border-top:1px solid var(--sep)}
+.en p{color:var(--ink2)}
+/* fonctions */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.feat .pane li{margin-bottom:8px}
+.feat ul{margin:0;padding-left:20px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--sep);border-radius:6px}
+figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
+/* journal */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:14px;margin-bottom:26px}
+.fact{background:var(--card);border:1px solid var(--sep);border-radius:6px;padding:12px 14px}
+.fact b{display:block;font:bold clamp(26px,3vw,32px) "Trebuchet MS",sans-serif;color:var(--link)}
+.ver{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--sep)}
+.ver .v{font:bold 20px "Trebuchet MS",sans-serif;color:var(--link);white-space:nowrap}
+.ver time{display:block;color:var(--ink2);font-size:14px;white-space:nowrap}
+.ver ul{margin:0;padding-left:20px}
+.ver li{margin-bottom:6px}
+.copy{margin-top:8px;font-size:13px;min-height:36px;padding:4px 12px}
+/* rejoindre */
+.join{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+form{display:grid;gap:10px}
+label{font-weight:bold}
+input[type=email]{font:16px Tahoma,sans-serif;padding:10px 12px;border:1px solid #7f9db9;border-radius:2px;min-height:44px;width:100%;background:var(--card);color:var(--ink)}
+.out{font-size:14px;color:var(--ink2);min-height:1.5em}
+details{background:var(--card);border:1px solid var(--sep);border-radius:6px;margin-bottom:10px}
+summary{cursor:pointer;padding:12px 14px;font-weight:bold;min-height:44px}
+details p{padding:0 14px 4px}
+footer{background:linear-gradient(180deg,var(--bar1),var(--bar2));color:#dfe8ff;font-size:14px}
+footer a{color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+@media(max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}.feat,.join{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav{margin-left:0}nav a{padding:6px 9px;font-size:14px}.ver{grid-template-columns:minmax(0,1fr)}.shot small{position:static;display:block;margin-bottom:4px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--sep)}.stack td{border:0;padding:3px 12px;display:block}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:bold;color:var(--ink2)}}
