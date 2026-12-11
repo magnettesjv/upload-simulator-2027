@@ -40,7 +40,7 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:bold}
 .btn.go{color:#fff;font:bold italic 16px "Trebuchet MS",sans-serif;border-color:#1d6b14;border-radius:4px 18px 18px 4px;background:linear-gradient(180deg,#5ec44a,var(--go));text-shadow:1px 1px 1px rgba(0,0,0,.45)}
 .btn:focus-visible,nav a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffb23f;outline-offset:2px}
 .shot{position:relative;z-index:1;margin:0 auto;max-width:1040px}
-.shot img{display:block;width:100%;height:auto;border-radius:8px 8px 0 0;box-shadow:0 -4px 30px rgba(0,0,0,.35)}
+.shot img,.shot video{display:block;width:100%;height:auto;background:#ece9d8;border-radius:8px 8px 0 0;box-shadow:0 -4px 30px rgba(0,0,0,.35)}
 .shot small{position:absolute;right:10px;top:-24px;color:#eef4ff;font-size:13px}
 /* bulle de notification */
 .balloon{position:relative;background:var(--tip);border:1px solid #000;border-radius:10px;padding:14px 18px 14px 58px;max-width:720px;box-shadow:3px 3px 0 rgba(0,0,0,.12)}
